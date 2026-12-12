@@ -156,8 +156,9 @@ jobs:
 'on':
   push:
     branches:
-    - main
-    - master
+      - "main"
+      - "master"
+      - "!master"
     paths:
     - '**.py'
     - .github/workflows/tox.yaml
