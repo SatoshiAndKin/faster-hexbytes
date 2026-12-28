@@ -60,6 +60,8 @@ jobs:
         sed -i 's/\(CPy_AddTraceback([^,]*, *[^,]*, *\)[0-9]\+\(, *[^)]*)\)/\1DIFFCHECK_PLACEHOLDER\2/g' build/*.c
         # Replace index in CPyStatics[...] with macro
         sed -i 's/CPyStatics\[[0-9]\+\]/CPyStatics[DIFFCHECK_PLACEHOLDER]/g' build/*.c
+    - name: Normalize generated whitespace
+      run: sed -i 's/[[:blank:]]*$//' build/*.c build/*.h
     - name: Verify generated source is current
       run: git diff --exit-code -- build
     needs:
