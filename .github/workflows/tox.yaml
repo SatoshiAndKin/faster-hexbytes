@@ -18,7 +18,7 @@ jobs:
     - id: paths
       env:
         GH_TOKEN: ${{ github.token }}
-        CI_INCLUDE_PATHS: '["**.py",".github/workflows/tox.yaml","pyproject.toml","setup.py","tox.ini"]'
+        CI_INCLUDE_PATHS: '["**.py",".github/workflows/tox.yaml","pyproject.toml","setup.py","tox.ini",".pre-commit-config.yaml"]'
         CI_IGNORE_PATHS: '[]'
       run: python3 .github/scripts/ci_changes.py
   test:
@@ -157,20 +157,21 @@ jobs:
   push:
     branches:
       - "main"
-      - "master"
-      - "!master"
+      - "master"  # blocklint: exact branch name pragma
+      - "!master"  # blocklint: exact branch name pragma
     paths:
     - '**.py'
     - .github/workflows/tox.yaml
     - pyproject.toml
     - setup.py
     - tox.ini
+    - .pre-commit-config.yaml
   pull_request:
     paths:
     - '**'
     branches:
     - main
-    - master
+    - master  # blocklint: exact branch name pragma
   schedule:
   - cron: 0 10 * * *
   workflow_dispatch: null

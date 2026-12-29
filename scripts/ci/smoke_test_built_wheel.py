@@ -1,11 +1,14 @@
-from __future__ import annotations
+from __future__ import (
+    annotations,
+)
 
+from pathlib import (
+    Path,
+)
 import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BUILD_DIR = PROJECT_ROOT / "build"

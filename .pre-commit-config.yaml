@@ -7,6 +7,7 @@ repos:
     -   id: check-toml
     -   id: end-of-file-fixer
     -   id: trailing-whitespace
+        exclude: ^build/
 -   repo: https://github.com/asottile/pyupgrade
     rev: v3.15.0
     hooks:
@@ -41,6 +42,7 @@ repos:
     rev: 0.7.17
     hooks:
     -   id: mdformat
+        exclude: ^benchmarks/results/
         additional_dependencies:
         -   mdformat-gfm
 -   repo: local
