@@ -48,7 +48,7 @@ repos:
 -   repo: local
     hooks:
     -   id: mypy-local
-        name: run mypy with all dev dependencies present
+        name: run mypy with test dependencies installed
         entry: python -m mypy
         language: system
         always_run: true

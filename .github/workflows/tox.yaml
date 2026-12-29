@@ -18,7 +18,7 @@ jobs:
     - id: paths
       env:
         GH_TOKEN: ${{ github.token }}
-        CI_INCLUDE_PATHS: '["**.py",".github/workflows/tox.yaml","pyproject.toml","setup.py","tox.ini",".pre-commit-config.yaml"]'
+        CI_INCLUDE_PATHS: '["**.py",".github/workflows/tox.yaml","pyproject.toml","setup.py","tox.ini",".pre-commit-config.yaml",".github/constraints-py313t.txt"]'
         CI_IGNORE_PATHS: '[]'
       run: python3 .github/scripts/ci_changes.py
   test:
@@ -115,7 +115,7 @@ jobs:
           .hypothesis
 
           '
-        key: ${{ runner.os }}-tox-${{ hashFiles('pyproject.toml', 'setup.py', 'tox.ini') }}-3.${{ matrix.pyminor }}-${{ matrix.architecture }}-${{ matrix.jobtype }}
+        key: ${{ runner.os }}-tox-${{ hashFiles('pyproject.toml', 'setup.py', 'tox.ini', '.github/constraints-py313t.txt') }}-3.${{ matrix.pyminor }}-${{ matrix.architecture }}-${{ matrix.jobtype }}
     - name: Run tox
       if: ${{ env.IS_UBUNTU_32BIT != 'true' }}
       shell: bash
@@ -166,6 +166,7 @@ jobs:
     - setup.py
     - tox.ini
     - .pre-commit-config.yaml
+    - .github/constraints-py313t.txt
   pull_request:
     paths:
     - '**'
