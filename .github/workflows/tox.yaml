@@ -62,7 +62,7 @@ jobs:
     - name: Run job in 32-bit Ubuntu Docker container
       if: ${{ env.IS_UBUNTU_32BIT == 'true' }}
       shell: bash
-      run: "set -euo pipefail\ndocker run --rm \\\n  -e TOXENV=\"${{ env.TOXENV }}\" \\\n  -e TOX_RECREATE_FLAG=\"${{ env.TOX_RECREATE_FLAG }}\" \\\n  -e IS_UBUNTU_32BIT=\"${{ env.IS_UBUNTU_32BIT }}\" \\\n  -v \"${{ github.workspace }}:/workspace\" \\\n  -w /workspace \\\n  i386/python:3.${{ matrix.pyminor }} \\\n  bash -lc '\n    python -m pip install --upgrade pip\n    python -m pip install tox\n    python -m tox -e \"$TOXENV\" $TOX_RECREATE_FLAG\n  '\n"
+      run: "set -euo pipefail\ndocker run --rm \\\n  -e TOXENV=\"${{ env.TOXENV }}\" \\\n  -e TOX_RECREATE_FLAG=\"${{ env.TOX_RECREATE_FLAG }}\" \\\n  -e IS_UBUNTU_32BIT=\"${{ env.IS_UBUNTU_32BIT }}\" \\\n  -v \"${{ github.workspace }}:/workspace\" \\\n  -w /workspace \\\n  i386/python:3.${{ matrix.pyminor }} \\\n  bash -lc '\n    if [[ $TOXENV == *-lint ]]; then\n      if ! command -v git >/dev/null; then\n        apt-get update && apt-get install -y --no-install-recommends git\n      fi\n      git config --global --add safe.directory /workspace\n    fi\n    python -m pip install --upgrade pip\n    python -m pip install tox\n    python -m tox -e \"$TOXENV\" $TOX_RECREATE_FLAG\n  '\n"
       continue-on-error: ${{ matrix.pyminor == '13t' || matrix.pyminor == '14t' }}
     - name: Set up Python (macos)
       if: ${{ matrix.os == 'macos-latest' }}
