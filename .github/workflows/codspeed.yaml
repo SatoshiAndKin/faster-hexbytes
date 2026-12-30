@@ -1,7 +1,7 @@
 name: CodSpeed Benchmarks
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/master') }}
+  cancel-in-progress: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/master') }}  # blocklint: exact branch name pragma
 jobs:
   benchmark:
     name: Run CodSpeed Benchmarks
@@ -58,7 +58,7 @@ jobs:
 'on':
   pull_request:
     branches:
-    - master
+    - master  # blocklint: exact branch name pragma
     paths:
     - '**.py'
     - .github/workflows/codspeed.yaml
@@ -66,7 +66,7 @@ jobs:
     - setup.py
   push:
     branches:
-    - master
+    - master  # blocklint: exact branch name pragma
     paths:
     - '**.py'
     - .github/workflows/codspeed.yaml

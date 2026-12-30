@@ -1,13 +1,19 @@
 #!/usr/bin/env python
+from glob import (
+    glob,
+)
 import sys
+
+from mypyc.build import (
+    mypycify,
+)
 from setuptools import (
+    Extension,
     find_packages,
     setup,
 )
-from mypyc.build import mypycify
 
-
-version = "1.3.8"
+version = "1.3.10"
 hexbytes_version = "1.3.1"
 
 extras_require = {
@@ -15,7 +21,7 @@ extras_require = {
         "build>=0.9.0",
         "bump_my_version>=0.19.0",
         "ipython",
-        "mypy>=2.2.0,<=2.3.0",
+        "mypy==2.5.0",
         "pre-commit>=3.4.0",
         "tox>=4.0.0",
         "twine",
@@ -35,11 +41,11 @@ extras_require = {
     ],
     "benchmark": [
         "pytest-benchmark",
-        "pytest-codspeed>=5,<5.1",
+        "pytest-codspeed>=5,<5.2",
         "eth-typing",
     ],
     "codspeed": [
-        "pytest-codspeed>=5,<5.1",
+        "pytest-codspeed>=5,<5.2",
         "eth-typing",
     ],
 }
@@ -59,13 +65,30 @@ skip_mypyc = sys.version_info < (3, 9) or any(
     for cmd in ("sdist", "egg_info", "--name", "--version", "--help", "--help-commands")
 )
 
-if skip_mypyc:
-    ext_modules = []
-else:
-    ext_modules = mypycify(
-      ["faster_hexbytes/"],
-      group_name="faster_hexbytes",
-      strict_dunder_typing=True,
+# HexBytes and the conversion functions are hand-written C (faster_hexbytes/_hexbytes.c
+# and faster_hexbytes/_utils.c, sharing faster_hexbytes/_convert.h). They do not go
+# through mypyc, and they are declared for every command, sdist included, so that
+# their sources always ship.
+ext_modules = [
+    Extension(
+        f"faster_hexbytes.{name}",
+        sources=[f"faster_hexbytes/{name}.c"],
+        depends=["faster_hexbytes/_convert.h"],
+        extra_compile_args=[] if sys.platform == "win32" else ["-O3"],
+    )
+    for name in ("_hexbytes", "_utils")
+]
+
+if not skip_mypyc:
+    ext_modules = (
+        mypycify(
+            # Every .py module of the package. Not the bare directory: mypyc would
+            # then try to compile the .pyi stubs of the C modules as well.
+            sorted(glob("faster_hexbytes/**/*.py", recursive=True)),
+            group_name="faster_hexbytes",
+            strict_dunder_typing=True,
+        )
+        + ext_modules
     )
 
 
@@ -83,10 +106,10 @@ setup(
         "Documentation": "https://hexbytes.readthedocs.io/en/stable/",
         "Release Notes": "https://github.com/BobTheBuidler/faster-hexbytes/releases",
         "Issues": "https://github.com/BobTheBuidler/faster-hexbytes/issues",
-        "Source - Precompiled (.py)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/faster_eth_utils",
-        "Source - Compiled (.c)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/build",
-        "Benchmarks": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks",
-        "Benchmarks - Results": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks/results",
+        "Source - Precompiled (.py)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/faster_eth_utils",  # blocklint: exact branch name pragma
+        "Source - Compiled (.c)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/build",  # blocklint: exact branch name pragma
+        "Benchmarks": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks",  # blocklint: exact branch name pragma
+        "Benchmarks - Results": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks/results",  # blocklint: exact branch name pragma
         "Original": "https://github.com/ethereum/hexbytes",
     },
     include_package_data=True,
@@ -113,6 +136,8 @@ setup(
     ),
     ext_modules=ext_modules,
     package_data={"faster_hexbytes": ["py.typed"]},
+    # the C sources belong in the sdist, not next to their compiled modules in wheels
+    exclude_package_data={"faster_hexbytes": ["*.c", "*.h"]},
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Intended Audience :: Developers",
@@ -124,5 +149,6 @@ setup(
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
         "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
     ],
 )

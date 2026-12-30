@@ -1,5 +1,9 @@
-import os
 import json
+import os
+
+# Modules that are written in C. Every other benchmarked module is
+# faster_hexbytes/<name>.py. Keep in step with .github/workflows/benchmark.yaml.
+C_MODULES = {"_utils": "faster_hexbytes/_utils.c"}
 
 
 def main() -> None:
@@ -13,11 +17,11 @@ def main() -> None:
         "GITHUB_REF", "main"
     ).replace("refs/heads/", "")
 
-    with open(diff_path, "r", encoding="utf-8") as f:
+    with open(diff_path, encoding="utf-8") as f:
         diff = json.load(f)
 
     for submodule, groupDiffs in diff.items():
-        # Convert submodule name to submodule file path (e.g., faster_hexbytes.main -> faster_hexbytes/main.py)
+        # Resolve each module to its Python or C source file.
         submoduleFile = "unknown"
         benchmarkFile = "unknown"
         m = None
@@ -25,7 +29,7 @@ def main() -> None:
             m = submodule[len("faster_hexbytes.") :]
 
         if m:
-            submoduleFile = f"faster_hexbytes/{m}.py"
+            submoduleFile = C_MODULES.get(m, f"faster_hexbytes/{m}.py")
             benchmarkFile = f"benchmarks/test_{m}_benchmarks.py"
 
         submoduleUrl = f"https://github.com/{repo}/blob/{branch}/{submoduleFile}"
@@ -36,10 +40,12 @@ def main() -> None:
             f"#### [{submodule}]({submoduleUrl}) - [view benchmarks]({benchmarkUrl})\n"
         )
         md_lines.append(
-            "| Function | Reference Mean | Faster Mean | % Change | Speedup (%) | x Faster | Faster |"
+            "| Function | Reference Mean | Faster Mean | % Change |"
+            " Speedup (%) | x Faster | Faster |"
         )
         md_lines.append(
-            "|----------|---------------|-------------|----------|-------------|----------|--------|"
+            "|----------|---------------|-------------|----------|"
+            "-------------|----------|--------|"
         )
 
         for group, data in sorted(groupDiffs.items()):
@@ -66,7 +72,9 @@ def main() -> None:
                     else ""
                 )
                 md_lines.append(
-                    f"| `{group}` | {data.get('reference_mean', '')} | {data.get('faster_mean', '')} | {percentChange} | {speedupPercent} | {speedupX} | {emoji} |"
+                    f"| `{group}` | {data.get('reference_mean', '')} | "
+                    f"{data.get('faster_mean', '')} | {percentChange} | "
+                    f"{speedupPercent} | {speedupX} | {emoji} |"
                 )
             elif data.get("note"):
                 md_lines.append(f"| `{group}` |  |  |  |  |  | ➖ |")

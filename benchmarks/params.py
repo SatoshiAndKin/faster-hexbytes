@@ -1,12 +1,20 @@
-from typing import Any, List, Tuple, Union
-from eth_typing import HexStr
+from typing import (
+    Any,
+    List,
+    Tuple,
+    Union,
+)
 
+from eth_typing import (
+    HexStr,
+)
 import hexbytes
+
 import faster_hexbytes
 
 Convertable = Union[bool, bytearray, bytes, int, str, memoryview]
 
-# Centralized list of all byte patterns and their ids (use human-readable where possible)
+# Byte patterns and their human-readable IDs.
 BYTES_CASES: List[Tuple[bytes, str]] = [
     (b"abc", "b'abc'"),
     (b"", "b''"),
