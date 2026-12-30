@@ -1,13 +1,17 @@
 #!/usr/bin/env python
+from glob import (
+    glob,
+)
 import sys
-from glob import glob
+
+from mypyc.build import (
+    mypycify,
+)
 from setuptools import (
     Extension,
     find_packages,
     setup,
 )
-from mypyc.build import mypycify
-
 
 version = "1.3.10"
 hexbytes_version = "1.3.1"
@@ -102,10 +106,10 @@ setup(
         "Documentation": "https://hexbytes.readthedocs.io/en/stable/",
         "Release Notes": "https://github.com/BobTheBuidler/faster-hexbytes/releases",
         "Issues": "https://github.com/BobTheBuidler/faster-hexbytes/issues",
-        "Source - Precompiled (.py)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/faster_eth_utils",
-        "Source - Compiled (.c)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/build",
-        "Benchmarks": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks",
-        "Benchmarks - Results": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks/results",
+        "Source - Precompiled (.py)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/faster_eth_utils",  # blocklint: exact branch name pragma
+        "Source - Compiled (.c)": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/build",  # blocklint: exact branch name pragma
+        "Benchmarks": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks",  # blocklint: exact branch name pragma
+        "Benchmarks - Results": "https://github.com/BobTheBuidler/faster-hexbytes/tree/master/benchmarks/results",  # blocklint: exact branch name pragma
         "Original": "https://github.com/ethereum/hexbytes",
     },
     include_package_data=True,

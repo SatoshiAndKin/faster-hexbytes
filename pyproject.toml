@@ -1,5 +1,12 @@
 [build-system]
-requires = ["setuptools", "wheel", "mypy[mypyc]==2.5.0", "hexbytes==1.3.1"]
+requires = [
+    "setuptools",
+    "wheel",
+    # The 3.13t CI constraints select the last compiler supporting that ABI.
+    "mypy[mypyc]>=2.2.0,<=2.5.0; python_version == '3.13'",
+    "mypy[mypyc]==2.5.0; python_version != '3.13'",
+    "hexbytes==1.3.1",
+]
 build-backend = "setuptools.build_meta"
 
 [tool.autoflake]
@@ -72,7 +79,7 @@ add-ignore = "D200,D203,D204,D205,D212,D302,D400,D401,D412,D415"
 # summary line.  Neither one of those requirements seem appropriate.
 
 [tool.pytest.ini_options]
-addopts = "-v --showlocals --durations 10"
+addopts = "-x -v --showlocals --durations 10"
 log_date_format = "%m-%d %H:%M:%S"
 log_format = "%(levelname)8s  %(asctime)s  %(filename)20s  %(message)s"
 xfail_strict = true

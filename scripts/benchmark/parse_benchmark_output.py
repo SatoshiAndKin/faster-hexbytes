@@ -3,20 +3,21 @@ parse_benchmark_output.py
 
 Extracts per-function benchmark timings from pytest-benchmark's benchmark.json output.
 Parses the JSON file, finds all test function results, and writes a JSON file
-mapping submodules (e.g., Python submodules like faster_hexbytes.main) to groups and their test functions and results.
+mapping each submodule to its groups, test functions and results.
 
 Usage:
     python parse_benchmark_output.py <benchmark.json> [output.json]
 """
 
 import json
-import sys
 import re
-from typing import Any
+import sys
+from typing import (
+    Any,
+)
 
 
 def get_submodule(bench: dict[str, Any]) -> str:
-    # Extract Python submodule from fullname, e.g., "benchmarks/test_abi_benchmarks.py::test_abi_to_signature"
     fullname = bench.get("fullname", "")
     # Try to extract the submodule from the test file path
     m = re.search(r"benchmarks/test_([a-zA-Z0-9_]+)_benchmarks\.py", fullname)
@@ -67,7 +68,7 @@ def main() -> None:
         sys.exit(1)
     infile = sys.argv[1]
     outfile = sys.argv[2] if len(sys.argv) > 2 else "benchmark_results.json"
-    with open(infile, "r") as f:
+    with open(infile) as f:
         data = json.load(f)
     results = parse_pytest_benchmark_json(data)
     with open(outfile, "w") as f:

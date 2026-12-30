@@ -91,10 +91,10 @@ jobs:
   pull_request:
     paths: ["**"]
     branches:
-    - master
+    - master  # blocklint: exact branch name pragma
   push:
     branches:
-    - master
+    - master  # blocklint: exact branch name pragma
     paths-ignore:
     - ".circleci/**"
     - ".github/workflows/**"

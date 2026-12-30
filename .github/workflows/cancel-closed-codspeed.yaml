@@ -3,7 +3,7 @@ name: "Cancel closed PR: codspeed.yaml"
 on:
   pull_request:
     types: [closed]
-    branches: ["master"]
+    branches: ["master"]  # blocklint: exact branch name pragma
 
 permissions: {}
 

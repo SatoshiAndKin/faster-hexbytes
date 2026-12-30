@@ -40,13 +40,21 @@ jobs:
         path: benchmark.json
     - name: Commit and Push Markdown Benchmark Results
       continue-on-error: true
-      run: "git config --local user.name \"github-actions[bot]\"\ngit config --local user.email \"github-actions[bot]@users.noreply.github.com\"\
-        \ngit fetch origin master\ngit checkout master\ngit add benchmarks/results/*.md\nif git diff --cached --quiet; then\n\
-        \  echo \"No changes to commit.\"\nelse\n  git commit -m \"Update benchmark results [skip ci]\"\n  git push origin\
-        \ HEAD:master\nfi\n"
+      run: |
+        git config --local user.name "github-actions[bot]"
+        git config --local user.email "github-actions[bot]@users.noreply.github.com"
+        git fetch origin master  # blocklint: exact branch name pragma
+        git checkout master  # blocklint: exact branch name pragma
+        git add benchmarks/results/*.md
+        if git diff --cached --quiet; then
+          echo "No changes to commit."
+        else
+          git commit -m "Update benchmark results [skip ci]"
+          git push origin HEAD:master  # blocklint: exact branch name pragma
+        fi
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      if: github.repository == 'BobTheBuidler/faster-hexbytes' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+      if: github.repository == 'BobTheBuidler/faster-hexbytes' && github.event_name == 'push' && github.ref == 'refs/heads/master'  # blocklint: exact branch name pragma
     - name: Upload Markdown Benchmark Results
       uses: actions/upload-artifact@v7
       with:
@@ -84,7 +92,7 @@ jobs:
 'on':
   pull_request:
     branches:
-    - master
+    - master  # blocklint: exact branch name pragma
     paths:
     - '**.py'
     - .github/workflows/benchmark.yaml
@@ -92,7 +100,7 @@ jobs:
     - setup.py
   push:
     branches:
-    - master
+    - master  # blocklint: exact branch name pragma
     paths:
     - '**.py'
     - .github/workflows/benchmark.yaml
