@@ -1,11 +1,14 @@
-from __future__ import annotations
+from __future__ import (
+    annotations,
+)
 
+from pathlib import (
+    Path,
+)
 import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BUILD_DIR = PROJECT_ROOT / "build"
@@ -46,6 +49,10 @@ def main() -> None:
         "pip",
         "install",
         "--upgrade",
+        # Without this, pip keeps an already installed build of the same version
+        # (a cached tox environment has one), and the import below would test
+        # that build instead of the wheel that was just built.
+        "--force-reinstall",
         str(wheel),
         "--progress-bar",
         "off",

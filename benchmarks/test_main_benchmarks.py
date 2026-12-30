@@ -1,22 +1,27 @@
-from typing import Any, Callable
+import pytest
+from typing import (
+    Any,
+    Callable,
+)
 
 import hexbytes
-import pytest
-from pytest_codspeed import BenchmarkFixture
-
-import faster_hexbytes
-from benchmarks.params import (
-    CONSTRUCTOR_VALS,
-    CONSTRUCTOR_IDS,
-    BYTES_VALS,
-    BYTES_IDS,
-    SLICES,
-    SLICE_IDS,
+from pytest_codspeed import (
+    BenchmarkFixture,
 )
+
+from benchmarks.params import (
+    BYTES_IDS,
+    BYTES_VALS,
+    CONSTRUCTOR_IDS,
+    CONSTRUCTOR_VALS,
+    SLICE_IDS,
+    SLICES,
+)
+import faster_hexbytes
 
 
 def run_1000(func: Callable[..., Any], *args: Any) -> None:
-    for i in range(1000):
+    for _ in range(1000):
         func(*args)
 
 

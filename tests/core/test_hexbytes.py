@@ -1,3 +1,4 @@
+import pytest
 import pickle
 from typing import (
     Any,
@@ -7,14 +8,12 @@ from typing import (
     cast,
 )
 
-import hypothesis
-import pytest
-
 from eth_utils import (
     decode_hex,
     remove_0x_prefix,
     to_bytes,
 )
+import hypothesis
 from typing_extensions import (
     ParamSpec,
 )
@@ -149,8 +148,8 @@ def test_slice(primitive: bytes, start: int, stop: int) -> None:
 )
 def test_slice_stepped(primitive: bytes, start: int, stop: int, step: int) -> None:
     hexbytes = HexBytes(primitive)
-    expected = HexBytes(primitive[start:stop:step or None])
-    assert hexbytes[start:stop:step or None] == expected
+    expected = HexBytes(primitive[start : stop : step or None])
+    assert hexbytes[start : stop : step or None] == expected
 
 
 def test_reduce_consistency() -> None:

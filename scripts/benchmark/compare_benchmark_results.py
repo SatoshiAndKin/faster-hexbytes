@@ -1,20 +1,21 @@
 """
 compare_benchmark_results.py
 
-Compares the two implementations in each benchmark group from a pytest-benchmark parsed results JSON file,
-grouped by submodule.
-For each submodule and group (e.g., "abi_to_signature"), finds both implementations
-(e.g., "test_abi_to_signature" and "test_faster_abi_to_signature"), computes the percent change
-in mean execution time, speedup percent, and x factor, and writes a diff JSON file summarizing the results.
+Compare the two implementations in each pytest-benchmark group.
+Write the change in mean execution time, percentage speedup and speedup factor
+for each submodule and group to a JSON file.
 
 Usage:
     python compare_benchmark_results.py <results.json> [output.json]
 """
 
 import json
-import sys
 import re
-from typing import Any, Dict
+import sys
+from typing import (
+    Any,
+    Dict,
+)
 
 
 def get_group_name(test_name: str) -> str:
@@ -77,7 +78,7 @@ def main() -> None:
     results_path = sys.argv[1]
     output_path = sys.argv[2] if len(sys.argv) > 2 else "benchmark_diff.json"
 
-    with open(results_path, "r") as f:
+    with open(results_path) as f:
         results = json.load(f)
 
     # results: {submodule: {group: {function_name: {...}}}}
